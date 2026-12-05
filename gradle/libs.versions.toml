@@ -5,7 +5,7 @@ coreKtx = "1.19.1"
 webkit = "1.18.0"   # 登录 WebView：关闭 X-Requested-With + 同步桌面 client hints（UserAgentMetadata）
 lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
-composeBom = "2026.09.00"  
+composeBom = "2026.06.01"  
 material3Expressive = "1.5.0-alpha18"
 
 room = "2.8.5"
