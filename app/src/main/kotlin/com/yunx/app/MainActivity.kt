@@ -151,7 +151,7 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         /** 「点击后打开哪个 Tab」的 intent extra 键（由 DownloadService 的通知 contentIntent 写入） */
-        const val EXTRA_OPEN_TAB = "com.yunx.app.extra.OPEN_TAB"
+        const val EXTRA_OPEN_TAB = "com.yunx.app.fork.extra.OPEN_TAB"
 
         /** [EXTRA_OPEN_TAB] 的取值：打开「下载」Tab */
         const val TAB_DOWNLOAD = "download"

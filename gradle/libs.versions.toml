@@ -1,20 +1,24 @@
 [versions]
-agp = "8.13.0"
-kotlin = "2.1.0"
-coreKtx = "1.17.0"
-webkit = "1.17.1"   # 登录 WebView：关闭 X-Requested-With + 同步桌面 client hints（UserAgentMetadata）
-lifecycleRuntimeKtx = "2.9.2"
-activityCompose = "1.11.0"
-composeBom = "2026.06.01"  
+agp = "9.5.3"
+kotlin = "2.4.21"
+coreKtx = "1.19.1"
+webkit = "1.18.0"   # 登录 WebView：关闭 X-Requested-With + 同步桌面 client hints（UserAgentMetadata）
+lifecycleRuntimeKtx = "2.11.1"
+activityCompose = "1.13.0"
+composeBom = "2026.09.00"  
 material3Expressive = "1.5.0-alpha18"
 
-room = "2.6.1"
-ksp = "2.1.0-1.0.29"
+room = "2.8.5"
+ksp = "2.3.15"
 material = "1.14.0"   # 官方 Material 主库，自带 com.google.android.material.color.utilities 包
-markdownRenderer = "0.35.0"   # mikepenz/multiplatform-markdown-renderer（GFM 渲染；0.35.0 用 Kotlin 2.1.x 编译，与项目 Kotlin 2.1.0 兼容；0.39+ 需 Kotlin 2.3）
+markdownRenderer = "0.46.0"   # mikepenz/multiplatform-markdown-renderer（GFM 渲染；0.46.0 用 Kotlin 2.4.21 编译，与项目对齐）
 
-media3 = "1.4.1"      # 在线预览/播放（ExoPlayer + PlayerView）。1.4.x 用 Kotlin 1.9 编译，与项目 Kotlin 2.1.0 兼容
-coil = "3.0.4"        # 图片加载（含网络模块，见 androidx-coil-network-okhttp）
+media3 = "1.11.1"      # 在线预览/播放（ExoPlayer + PlayerView）
+coil = "3.6.3"        # 图片加载（含网络模块，见 androidx-coil-network-okhttp）
+okhttp = "5.5.1"
+junit = "4.13.2"
+androidxTestRunner = "1.7.0"
+androidxTestJunit = "1.3.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -51,3 +55,12 @@ androidx-media3-hls = { group = "androidx.media3", name = "media3-exoplayer-hls"
 # 图片加载（预览图集/封面；网络层走 OkHttp，可逐请求带 Referer/Cookie）
 androidx-coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 androidx-coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
+
+# 原硬编码版本统一收敛到本文件
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleRuntimeKtx" }
+androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleRuntimeKtx" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+androidx-test-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestJunit" }

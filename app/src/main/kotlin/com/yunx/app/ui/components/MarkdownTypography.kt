@@ -51,7 +51,7 @@ fun compactMarkdownTypography() = run {
         ordered = body(14),
         bullet = body(14),
         list = body(14),
-        link = body(14),
+        // markdown 0.46 移除 link 参数（改用 textLink）
         textLink = TextLinkStyles(),
         table = body(13)
     )
