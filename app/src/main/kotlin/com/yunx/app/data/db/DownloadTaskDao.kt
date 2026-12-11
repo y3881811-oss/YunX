@@ -124,7 +124,16 @@ interface DownloadTaskDao {
     @Query("UPDATE download_task SET errorMsg = :errorMsg WHERE id = :id")
     suspend fun updateError(id: Long, errorMsg: String)
 
-    @Query("UPDATE download_task SET status = :status, savePath = :savePath, avgSpeed = :avgSpeed WHERE id = :id")
+    /**
+     * 任务完成：除了状态/路径/平均速度，还把进度校正为 totalSize（总大小已知时）。
+     * 合并前的分片写入与进度回写是并发的，库里可能残留略小于 totalSize 的脏进度，
+     * 显示成「已完成 13.0 MB / 13.1 MB」这样自相矛盾的数字。文件已经完整落盘，
+     * 这里统一把账面补齐；总大小未知（流式下载，totalSize<=0）时保持原样。
+     */
+    @Query(
+        "UPDATE download_task SET status = :status, savePath = :savePath, avgSpeed = :avgSpeed, " +
+            "downloadedSize = CASE WHEN totalSize > 0 THEN totalSize ELSE downloadedSize END WHERE id = :id"
+    )
     suspend fun complete(id: Long, status: Int, savePath: String, avgSpeed: Long = 0L)
 
     @Query("DELETE FROM download_task WHERE id = :id")
