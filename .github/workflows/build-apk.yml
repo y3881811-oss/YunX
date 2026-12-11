@@ -34,15 +34,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Cache Gradle and dependencies
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
+      # 用 Gradle 官方 action 替换手写 actions/cache：自动缓存依赖、Wrapper 发行版与构建缓存，
+      # release 的 R8 / KSP / Compose 增量产物可跨 nightly 命中，显著缩短每日构建耗时。
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
@@ -111,7 +106,7 @@ jobs:
           YUNX_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           YUNX_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease
 
       # 自检：产物必须存在且真的带上正式证书（apksigner 随 runner 预装的 build-tools 提供）。
       # 有这一步，签名配置写错（变量名打错、证书没生效）会在 CI 里立刻红，而不是发出一堆装不上的包。
