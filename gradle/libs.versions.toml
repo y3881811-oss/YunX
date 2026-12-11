@@ -1,10 +1,12 @@
 [versions]
-# 构建插件链：AGP 9.5.3 + Kotlin 2.3.15 + KSP 2.3.15。
-# 注意 AGP 9.5.3 的 POM 内部 dependencyManagement 锁 KSP 2.2.10-2.0.2 / Kotlin 2.2.10，
-# 但本 catalog 显式声明的插件版本优先于传递版本管理，实际会用这里的 2.3.15。
+# 构建插件链：AGP 9.5.3 + Kotlin 2.3.21 + KSP 2.3.15。
+# 注意：Kotlin 2.3 系列是 2.3.0/2.3.10/2.3.20/2.3.21（没有 2.3.15，那是 KSP 的版本号）。
+# KSP 2.3.x 是独立版本线，其 release notes 要求 KGP >= 2.2.10，故可配 Kotlin 2.3.21。
+# AGP 9.5.3 的 POM 内部 dependencyManagement 锁 Kotlin 2.2.10 / KSP 2.2.10-2.0.2，
+# 但本 catalog 显式声明的插件版本优先于传递版本管理，实际会用这里的版本。
 # AGP 9 自带内置 Kotlin，KSP 需关掉它（见 gradle.properties 的 android.builtInKotlin/newDsl）。
 agp = "9.5.3"
-kotlin = "2.3.15"
+kotlin = "2.3.21"
 ksp = "2.3.15"
 
 coreKtx = "1.17.0"
