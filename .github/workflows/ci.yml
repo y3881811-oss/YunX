@@ -33,21 +33,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      # 用 Gradle 官方 action：自动缓存依赖、Gradle Wrapper 发行版和**构建缓存**
+      # （KSP / Compose 编译器增量产物可跨 run 复用，冷启动也能命中，比手写 actions/cache 快很多）。
+      # 自动生成的 cache key 已覆盖 *.gradle* 与 wrapper，无需再手写 Cache 步骤。
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 
-      - name: Cache Gradle and dependencies
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
-
       - name: Build debug
-        run: ./gradlew assembleDebug  --no-daemon
+        run: ./gradlew assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
