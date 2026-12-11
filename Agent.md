@@ -1459,7 +1459,7 @@ android.security.keystore.KeyPermanentlyInvalidatedException: Key permanently in
 **落点**：`data/security/CredentialCipher.kt`、`data/db/SecureAccountDaos.kt`、`data/db/AppDatabase.kt`、
 `data/network/GitHubTokenStore.kt`、`data/download/DownloadManager.kt`、`ui/MainScreen.kt`、`YunXApp.kt`；
 回归测试 `app/src/test/kotlin/com/yunx/app/data/db/SecureAccountDaosTest.kt`
-（CI 跑 `./gradlew testDebugUnitTest`，六个用例钉住「明文读写直通 / 明文读取不回写 / 旧密文解密并明文回写 /
+（CI 跑 `gradle testDebugUnitTest`，六个用例钉住「明文读写直通 / 明文读取不回写 / 旧密文解密并明文回写 /
 密文损坏保数据 / 观测流吞掉解密失败 / 密钥不可用时保数据」）。
 
 ---

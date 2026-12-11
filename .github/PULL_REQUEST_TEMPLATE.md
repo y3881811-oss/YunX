@@ -12,8 +12,8 @@
 
 ## 验证
 
-- [ ] `.\gradlew.bat testDebugUnitTest`（Windows）或 `./gradlew testDebugUnitTest`（Linux / macOS）
-- [ ] `.\gradlew.bat assembleDebug`（Windows）或 `./gradlew assembleDebug`（Linux / macOS）
+- [ ] `gradle testDebugUnitTest`（需本机 Gradle 9.0.0）
+- [ ] `gradle assembleDebug`（需本机 Gradle 9.0.0）
 - [ ] 已在真机验证相关流程
 - [ ] 已检查多语言资源
 

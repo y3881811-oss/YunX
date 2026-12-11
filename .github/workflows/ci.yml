@@ -11,8 +11,6 @@ on:
       - 'gradle.properties'
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
-      - 'gradlew'
-      - 'gradlew.bat'
   pull_request:
     branches: [ "master" ]
 
@@ -33,17 +31,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      # 用 Gradle 官方 action：自动缓存依赖、Gradle Wrapper 发行版和**构建缓存**
-      # （KSP / Compose 编译器增量产物可跨 run 复用，冷启动也能命中，比手写 actions/cache 快很多）。
-      # 自动生成的 cache key 已覆盖 *.gradle* 与 wrapper，无需再手写 Cache 步骤。
+      # 仓库不含 Gradle Wrapper，用 setup-gradle 显式安装并缓存指定版本（对齐原 wrapper 的 9.0.0）。
+      # 同时自动缓存依赖与构建缓存（KSP / Compose 增量产物可跨 run 命中）。
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.3'
 
       - name: Build debug
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4

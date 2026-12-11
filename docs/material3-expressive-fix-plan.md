@@ -54,7 +54,7 @@ Lint 的全部错误位于未修改文件：`Theme.kt` 142 项 RestrictedApi、`
 构建使用 JDK 17、Gradle 9.0.0、compileSdk 36 和 build-tools 35.0.0。受环境 8GiB 内存和 2 核 CPU 限制，使用以下选项限制并发：
 
 ```sh
-YUNX_USE_MIRROR=false ./gradlew --no-daemon --max-workers=2 --no-parallel \
+YUNX_USE_MIRROR=false gradle --no-daemon --max-workers=2 --no-parallel \
   -Pkotlin.compiler.execution.strategy=in-process \
   assembleDebug testDebugUnitTest assembleDebugAndroidTest lintDebug
 ```
@@ -63,7 +63,7 @@ YUNX_USE_MIRROR=false ./gradlew --no-daemon --max-workers=2 --no-parallel \
 
 ### 待设备验收
 
-- 在可用设备上运行 `./gradlew connectedDebugAndroidTest`：开关与单选语义、200% 字体、调色 Slider 无障碍动作、工具栏禁用状态、面板隐藏拦截、重命名失败重试。
+- 在可用设备上运行 `gradle connectedDebugAndroidTest`：开关与单选语义、200% 字体、调色 Slider 无障碍动作、工具栏禁用状态、面板隐藏拦截、重命名失败重试。
 - 真机检查忙碌状态下的遮罩点击、返回与拖拽；失败提示出现在面板内，重试输入保留。
 - 320dp 紧凑窗口、600/840dp 宽窗口、紧凑高度横屏及分屏；浅色、深色、动态色、TalkBack 与键盘调色。
 - 单元测试验证了颜色前景的亮度对比算法；不代替整页实际渲染的视觉对比与可访问性验收。
