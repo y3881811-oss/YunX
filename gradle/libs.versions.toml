@@ -1,9 +1,9 @@
 [versions]
-# 构建插件链：AGP 9.5.3 + Kotlin 2.5.0 + KSP 2.3.15。
-# Kotlin 2.5.0 暂无配套 KSP（KSP 最新 2.3.15），但 KSP 2.3.x 只要求 KGP >= 2.2.10，
-# 实测可与 Kotlin 2.5 搭配；AGP 9.5.3 的 POM 内部锁 Kotlin 2.2.10 / KSP 2.2.10-2.0.2，
-# 但 catalog 显式声明的插件版本优先于传递版本管理，实际用这里的版本。
-# AGP 9 自带内置 Kotlin，KSP 需关掉它（见 gradle.properties 的 android.builtInKotlin/newDsl）。
+# 构建插件链：AGP 9.5.3 + 内置 Kotlin + KSP 2.3.15。
+# AGP 9 内置 Kotlin（由 AGP 提供编译器，不再 apply kotlin-android 插件）；
+# 本 catalog 的 kotlin=2.5.0 只用于 Compose 编译器插件（version.ref = "kotlin"）。
+# KSP 2.3.15 是最新可用版本，其 release notes 要求 KGP >= 2.2.10。
+# 版本选择参考了已验证的 ertyu 项目（同为 AGP 9.5.3 + compose 插件 2.5.0）。
 agp = "9.5.3"
 kotlin = "2.5.0"
 ksp = "2.3.15"
@@ -39,7 +39,7 @@ javaVersion = "17"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+# AGP 9 内置 Kotlin，不再用 kotlin-android 插件；kotlin 版本只用于 compose 编译器插件。
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
