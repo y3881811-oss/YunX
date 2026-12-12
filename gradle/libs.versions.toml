@@ -1,12 +1,11 @@
 [versions]
-# 构建插件链：AGP 9.5.3 + Kotlin 2.3.21 + KSP 2.3.15。
-# 注意：Kotlin 2.3 系列是 2.3.0/2.3.10/2.3.20/2.3.21（没有 2.3.15，那是 KSP 的版本号）。
-# KSP 2.3.x 是独立版本线，其 release notes 要求 KGP >= 2.2.10，故可配 Kotlin 2.3.21。
-# AGP 9.5.3 的 POM 内部 dependencyManagement 锁 Kotlin 2.2.10 / KSP 2.2.10-2.0.2，
-# 但本 catalog 显式声明的插件版本优先于传递版本管理，实际会用这里的版本。
+# 构建插件链：AGP 9.5.3 + Kotlin 2.5.0 + KSP 2.3.15。
+# Kotlin 2.5.0 暂无配套 KSP（KSP 最新 2.3.15），但 KSP 2.3.x 只要求 KGP >= 2.2.10，
+# 实测可与 Kotlin 2.5 搭配；AGP 9.5.3 的 POM 内部锁 Kotlin 2.2.10 / KSP 2.2.10-2.0.2，
+# 但 catalog 显式声明的插件版本优先于传递版本管理，实际用这里的版本。
 # AGP 9 自带内置 Kotlin，KSP 需关掉它（见 gradle.properties 的 android.builtInKotlin/newDsl）。
 agp = "9.5.3"
-kotlin = "2.3.21"
+kotlin = "2.5.0"
 ksp = "2.3.15"
 
 coreKtx = "1.17.0"
@@ -17,7 +16,9 @@ activityCompose = "1.11.0"
 composeBom = "2026.06.01"
 material3Expressive = "1.5.0-alpha18"
 
-room = "2.6.1"
+# Room 2.6.1 + KSP2 会在返回 Unit 的 suspend DAO 方法上触发 "unexpected jvm signature V"
+# （google/ksp#2957），Room 2.7.0+ 已规避；这里用 2.7.2。
+room = "2.7.2"
 material = "1.14.0"   # 官方 Material 主库，自带 com.google.android.material.color.utilities 包
 markdownRenderer = "0.35.0"   # mikepenz/multiplatform-markdown-renderer（GFM 渲染；0.35.0 用 Kotlin 2.1.x 编译，与项目兼容；新版需更高 Kotlin）
 
